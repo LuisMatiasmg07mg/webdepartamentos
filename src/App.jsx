@@ -6,6 +6,7 @@ import ListaDepartamentos from './components/ListaDepartamentos';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
 import SEO from './components/SEO';
+import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { departamentosData } from './data/departamentos';
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
       </main>
       <ContactForm />
       <Footer />
+      <FloatingWhatsApp />
     </div>
   );
 }
