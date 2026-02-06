@@ -52,17 +52,34 @@
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .filtro-item select {
     min-width: auto;
   }
-  
+
   .grid-departamentos {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  
+
   .lista-departamentos {
     padding: 1rem;
   }
+}
+
+/* Fix for white text on white background in some browsers/themes */
+.filtro-item select option {
+  color: #333;
+  background-color: white;
+}
+
+.filtro-item select {
+  color: #333;
+  cursor: pointer;
+}
+
+.filtro-item select:focus {
+  border-color: #25d366;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.2);
 }
