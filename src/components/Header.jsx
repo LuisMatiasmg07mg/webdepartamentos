@@ -1,28 +1,19 @@
-import React from 'react';
-import '../styles/Header.css';
+import { CalendarDays } from 'lucide-react';
 
-const Header = () => {
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  return (
-    <header className="header">
-      <div className="header-content">
-        <h1 className="logo">Departamentos<span>.cl</span></h1>
-        <nav className="nav">
-          <ul className="nav-list">
-            <li><a href="#" onClick={(e) => { e.preventDefault(); scrollToSection('inicio'); }}>Inicio</a></li>
-            <li><a href="#" onClick={(e) => { e.preventDefault(); scrollToSection('departamentos'); }}>Departamentos</a></li>
-            <li><a href="#" onClick={(e) => { e.preventDefault(); scrollToSection('contacto'); }}>Contacto</a></li>
-          </ul>
-        </nav>
-      </div>
-    </header>
-  );
-};
+const Header = () => (
+  <header className="header">
+    <div className="container header-inner">
+      <a href="#inicio" className="logo" aria-label="Departamentos.cl, ir al inicio">Departamentos<span>.cl</span></a>
+      <nav aria-label="Principal">
+        <ul className="nav-list">
+          <li><a href="#departamentos">Departamentos</a></li>
+          <li><a href="#proceso">Cómo comprar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <a href="#contacto" className="btn btn-primary btn-sm header-cta"><CalendarDays size={18} aria-hidden="true" /> Agendar visita</a>
+    </div>
+  </header>
+);
 
 export default Header;

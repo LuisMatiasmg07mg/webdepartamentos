@@ -1,33 +1,42 @@
-import './App.css';
+import { useMemo, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
 import ListaDepartamentos from './components/ListaDepartamentos';
+import Proceso from './components/Proceso';
 import ContactForm from './components/ContactForm';
 import Footer from './components/Footer';
-import SEO from './components/SEO';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { departamentosData } from './data/departamentos';
+import { FILTROS_INICIALES } from './config';
+
+
+
+const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 function App() {
+  const [filtros, setFiltros] = useState(FILTROS_INICIALES);
+  const [interes, setInteres] = useState('');
+
+  const comunas = useMemo(() => [...new Set(departamentosData.map((d) => d.ubicacion.split(',')[0]))], []);
+
+  const buscar = (f) => { setFiltros((prev) => ({ ...prev, ...f })); scrollTo('departamentos'); };
+  const agendar = (titulo) => { setInteres(titulo); scrollTo('contacto'); };
+
   return (
-    <div className="App">
-      <SEO
-        title="Departamentos en Santiago - Encuentra tu hogar ideal"
-        description="Encuentra los mejores departamentos en venta en Santiago de Chile. Precios en CLP, imágenes y todas las características detalladas."
-        keywords="departamentos, santiago, venta, propiedad, inmobiliaria, chile, clp"
-      />
+    <>
+      <a className="skip-link" href="#departamentos">Saltar al listado</a>
       <Header />
-      <Hero />
-      <AboutSection />
       <main>
-        <ListaDepartamentos departamentos={departamentosData} />
+        <Hero comunas={comunas} onBuscar={buscar} />
+        <ListaDepartamentos departamentos={departamentosData} comunas={comunas} filtros={filtros}
+                            setFiltros={setFiltros} onAgendar={agendar} />
+        <Proceso />
+        <ContactForm departamentos={departamentosData} interes={interes} setInteres={setInteres} />
       </main>
-      <ContactForm />
       <Footer />
       <FloatingWhatsApp />
-    </div>
+    </>
   );
 }
 
-export default App
+export default App;

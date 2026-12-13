@@ -9,7 +9,7 @@ export const departamentosData = [
     habitaciones: 3,
     banos: 2,
     metrosCuadrados: 85,
-    imagen: "/images/departamentos/depto1.jpg",
+    imagen: "/images/departamentos/depto1.webp",
     tipo: "venta"
   },
   {
@@ -21,7 +21,7 @@ export const departamentosData = [
     habitaciones: 4,
     banos: 3,
     metrosCuadrados: 120,
-    imagen: "/images/departamentos/depto2.jpg",
+    imagen: "/images/departamentos/depto2.webp",
     tipo: "venta"
   },
   {
@@ -33,7 +33,7 @@ export const departamentosData = [
     habitaciones: 1,
     banos: 1,
     metrosCuadrados: 40,
-    imagen: "/images/departamentos/depto3.jpg",
+    imagen: "/images/departamentos/depto3.webp",
     tipo: "venta"
   },
   {
@@ -45,7 +45,7 @@ export const departamentosData = [
     habitaciones: 3,
     banos: 2,
     metrosCuadrados: 95,
-    imagen: "/images/departamentos/depto4.jpg",
+    imagen: "/images/departamentos/depto4.webp",
     tipo: "venta"
   },
   {
@@ -57,7 +57,7 @@ export const departamentosData = [
     habitaciones: 3,
     banos: 3,
     metrosCuadrados: 140,
-    imagen: "/images/departamentos/depto5.jpg",
+    imagen: "/images/departamentos/depto5.webp",
     tipo: "venta"
   },
   {
@@ -69,7 +69,7 @@ export const departamentosData = [
     habitaciones: 2,
     banos: 1,
     metrosCuadrados: 65,
-    imagen: "/images/departamentos/depto6.jpg",
+    imagen: "/images/departamentos/depto6.webp",
     tipo: "venta"
   }
 ];

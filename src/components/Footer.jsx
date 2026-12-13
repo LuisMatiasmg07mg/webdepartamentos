@@ -1,33 +1,26 @@
-import React from 'react';
-import '../styles/Footer.css';
+import { EMAIL, PHONE_DISPLAY } from '../config';
 
-const Footer = () => {
-  return (
-    <footer className="footer">
-      <div className="footer-content">
-        <div className="footer-section">
-          <h3>Departamentos.cl</h3>
-          <p>La mejor plataforma para encontrar tu hogar en Santiago de Chile.</p>
-        </div>
-
-        <div className="footer-section">
-          <h4>Contacto</h4>
-          <p>Email: info@departamentos.cl</p>
-          <p>Teléfono: +56 9 1234 5678</p>
-        </div>
-
-        <div className="footer-section">
-          <h4>Dirección</h4>
-          <p>Santiago, Chile</p>
-        </div>
+const Footer = () => (
+  <footer className="footer">
+    <div className="container footer-grid">
+      <div>
+        <p className="logo logo-light">Departamentos<span>.cl</span></p>
+        <p>Departamentos en venta en Santiago de Chile.</p>
       </div>
-
-      <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} Departamentos.cl. Todos los derechos reservados.</p>
-        <p>Página creada por LMMG</p>
+      <div>
+        <h2>Contacto</h2>
+        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+        <p>{PHONE_DISPLAY}</p>
       </div>
-    </footer>
-  );
-};
+      <div>
+        <h2>Comunas</h2>
+        <p>Las Condes · Vitacura · Ñuñoa · Providencia · El Golf · Bellavista</p>
+      </div>
+    </div>
+    <div className="container footer-bottom">
+      <p>© {new Date().getFullYear()} Departamentos.cl · Sitio por LMMG</p>
+    </div>
+  </footer>
+);
 
 export default Footer;

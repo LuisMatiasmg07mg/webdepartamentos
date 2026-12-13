@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
-    sourcemap: true,
+    sourcemap: false,
     minify: 'terser',
     rollupOptions: {
       output: {
@@ -19,6 +19,6 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    open: true // Abrirá automáticamente el navegador al iniciar
+    open: true
   }
 })
